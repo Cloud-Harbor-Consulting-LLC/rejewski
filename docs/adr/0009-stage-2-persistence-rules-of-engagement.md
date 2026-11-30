@@ -14,7 +14,7 @@ Rejewski's objective is to emulate a threat actor attacking a Microsoft 365 tena
 
 The guardrails that keep v1.0 read-only already name the next step. G-2 defers gaining a tenant app registration to a later stage, G-3 defers write-side techniques to a superseding ADR, and G-8 treats long-lived access as a later-stage technique. The first community answer to the launch post's "which stage next?" question asked how an attacker stays in after a stolen login.
 
-Two v1.1 backlog items bear directly on a write-capable stage. C015: the G-1 gate checks a run's tenant, status, and window, but not its techniques (ADR-0008 §5.2). C014: the first sign-in uses ROPC, which cannot satisfy MFA and is deprecated in MSAL Python.
+Two v1.1 backlog items bear directly on a write-capable stage. C015: the G-1 gate checks a run's tenant, status, and window, but not its techniques (ADR-0008 §5.2). C014: the first sign-in uses ROPC (password only), which emulates a stolen password on an account without MFA. A tenant that requires MFA refuses it, so Rejewski cannot yet emulate the realistic entry there: an attacker who holds a session that already satisfied MFA, obtained through adversary-in-the-middle or device code phishing. ROPC is also deprecated in MSAL Python.
 
 ## 2. Decision
 
@@ -34,7 +34,7 @@ Two v1.1 backlog items bear directly on a write-capable stage. C015: the G-1 gat
 4. **Every write is rolled back and the rollback is verified (new guardrail G-10).** Each write has a recorded inverse that runs in the same run. The run confirms each rollback with a read and fails loudly, naming the artifact, if anything it created remains.
 5. **Feasibility mode by default.** Each Stage 2 tool can report whether a technique would succeed (the relevant tenant setting and the account's ownership or permission) using reads only. That is the default unless the consent record acknowledges writes.
 6. **Sandbox first.** Stage 2 writes run only against the lab tenant until three consecutive sandbox runs show every write rolled back and verified. After that, writes are allowed on any tenant whose consent record meets ADR-0008 and item 3.
-7. **Sign-in.** C014 (replace ROPC) is a prerequisite for writes on any tenant other than the sandbox, because a tenant that requires MFA refuses ROPC.
+7. **Sign-in.** C014 (emulated session-theft entry) is a prerequisite for writes on any tenant other than the sandbox, because a tenant that requires MFA refuses ROPC. C014 adds the device code flow that ADR-0004 already retains as its fallback: the operator completes the sign-in, MFA included, for the test account, standing in for a phished victim, and Rejewski then reuses the resulting tokens as an attacker would. ROPC stays as the password-only entry technique; a tenant that refuses it shows a control that held.
 
 ### Guardrail changes on acceptance
 
@@ -65,10 +65,10 @@ The Master Plan's program principles G1 (read-only) and G4 (no persistence), quo
 
 - **Token type:** delegated, the same stolen standard account as Stage 1.
 - **Client ID source:** borrowed first-party FOCI client (ADR-0006). Open question for scoping: whether Microsoft Graph Command Line Tools (14d82eec) holds the delegated write permissions each technique needs in a default tenant, without an admin consent that would itself change the tenant.
-- **Grant flow:** ROPC on the sandbox until C014 lands; the C014 replacement for any other tenant. Refresh-token reuse per ADR-0005.
+- **Grant flow:** ROPC (password-only entry) on any tenant that allows it, the sandbox included; device code (emulated session-theft entry, C014) where MFA is required. Refresh-token reuse per ADR-0005 after either.
 - **Scope shape:** `.default`, as today. The request side, not the scope, limits writes (G-3 rewrite).
 - **Consent path:** the tenant's existing consent for the borrowed client. No new consent is requested by the tool except where a technique is itself a consent grant (T1671).
-- **MFA posture:** unchanged on the sandbox (ROPC). On other tenants, governed by C014.
+- **MFA posture:** ROPC emulates a stolen password with no MFA and fails where MFA is required, which is itself a finding. The C014 device code entry emulates an attacker who already holds a session that satisfied MFA; the operator completes the MFA, and the tool never bypasses it.
 - **Dwell-signal expectations:** Entra ID audit log events for each write and each rollback (Update application: certificates and secrets management; Consent to application; Invite external user; Register device), plus MicrosoftGraphActivityLogs entries for the non-GET calls. Cross-link the zt-scenarios doc when the technique modules are drafted.
 
 ## 5. Consequences
@@ -111,3 +111,4 @@ The Master Plan's program principles G1 (read-only) and G4 (no persistence), quo
 | Date | Version | Change | Author |
 |------|---------|--------|--------|
 | 2026-10-31 | v0.1 | Proposed. Stage 2 approved as Persistence by Derek 2026-10-31; technique set fixed at v1.1 scoping. | Derek Morgan |
+| 2026-11-30 | v0.2 | C014 reframed from "replace ROPC" to an emulated session-theft entry (device code, per the ADR-0004 fallback), with ROPC kept as the password-only entry technique (Derek, 2026-11-30). Context, Decision item 7, and the Grant flow and MFA posture factors updated. Status unchanged. | Derek Morgan |

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejewski: try a run in your browser</title>
+<meta name="description" content="Watch a Rejewski run read a Microsoft 365 lab tenant through 15 Microsoft Graph surfaces, see the 10 findings and the control for each, then price the gap.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a href="./" aria-current="page">Try a run</a>
+    <a href="calculator.html">Price the gap</a>
+    <a href="report/">Full report</a>
+    <a href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Rejewski, open-source Microsoft 365 adversary emulation</p>
+    <h1>2 minutes, 15 reads, 10 findings</h1>
+    <p>Watch a Rejewski run sign in to our lab tenant as a test account and read it through Microsoft Graph, the way a stolen account would. Then see what it found, the control that closes each finding, and what the gap costs in your own tenant. Nothing to install.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski">Rejewski on GitHub</a>
+      <a class="btn btn-ghost" href="#watch">Watch the run</a>
+      <a class="btn btn-ghost" href="calculator.html">Price the gap</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="watch" aria-labelledby="watch-h">
+    <h2 id="watch-h">Watch the run</h2>
+    <p class="lede" id="run-lede">A replay of a real run, at the timing in its replay log.</p>
+    <div class="controls">
+      <button class="btn btn-small" id="play" type="button">Play</button>
+      <button class="btn btn-small" id="restart" type="button">Restart</button>
+      <button class="btn btn-small" id="speed" type="button" aria-pressed="false">Speed: 1x</button>
+      <button class="btn btn-small" id="all" type="button">Show all</button>
+      <span class="clock" id="clock" aria-live="off">00:00</span>
+    </div>
+    <div class="term" id="term" role="log" aria-label="Run transcript" tabindex="0"></div>
+    <p class="caption">Counts only. The lab's account names, IDs, and response bodies stay in the run's evidence files on GitHub.</p>
+  </section>
+
+  <section aria-labelledby="read-h">
+    <h2 id="read-h">What the test account read</h2>
+    <p class="lede">Every call is a read-only Microsoft Graph GET. For this run the test account held 2 reader roles, Security Reader and Directory Readers, assigned by us.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Surface</th><th>Endpoint</th><th>ATT&amp;CK</th><th class="num">Result</th></tr></thead>
+        <tbody id="surfaces"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="find-h">
+    <h2 id="find-h">10 findings, each with the control that closes it</h2>
+    <p class="lede">Severity follows the published rubric in the repo. The <a href="report/">full report</a> has the evidence and business-impact line for each.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Technique</th><th>Severity</th><th>Control</th></tr></thead>
+        <tbody id="findings"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="safe-h">
+    <h2 id="safe-h">How every run stays inside its authorization</h2>
+    <div class="cards">
+      <div class="card"><strong>Consent first</strong>No sign-in starts until a consent record names the tenant and the time window.</div>
+      <div class="card"><strong>Read only</strong>Every Microsoft Graph request is a GET. Nothing in the tenant changes.</div>
+      <div class="card"><strong>Replay log</strong>Every call is recorded, so each run can be audited and reproduced.</div>
+      <div class="card"><strong>Session deleted</strong>The cached tokens are deleted when the run ends.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Run it on your own lab tenant</h2>
+    <ol class="steps">
+      <li>Read the <a href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski#quickstart">quickstart</a> and seed a test account in a tenant you own.</li>
+      <li>Write the consent record for the run, then run the 15 tools.</li>
+      <li>Render the report and compare your findings with the ones above.</li>
+      <li>Tell us which attack stage Rejewski should emulate next in <a href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski/discussions/148">Discussion #148</a>.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Rejewski is open source under the MIT license, built by <a href="https://www.cloudharborconsulting.cloud">Cloud Harbor Consulting</a>. Every run shown here is against our own lab tenant.</p>
+  </div>
+</footer>
+<script src="assets/replay.js"></script>
+</body>
+</html>

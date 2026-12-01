@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejewski: price the gap</title>
+<meta name="description" content="A calculator for the gap a foothold account can read in Microsoft 365. It does the arithmetic; you own the assumptions. Nothing you enter leaves your browser.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a href="./">Try a run</a>
+    <a href="calculator.html" aria-current="page">Price the gap</a>
+    <a href="report/">Full report</a>
+    <a href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Rejewski ROI calculator</p>
+    <h1>Price the gap</h1>
+    <p>This calculator does the arithmetic and you own the assumptions. It shows a dollar figure for risk avoided only after you enter your own breach cost and your own estimates, because a published average applied to your tenant would be false precision. Nothing you enter leaves your browser.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski">Rejewski on GitHub</a>
+      <a class="btn btn-ghost" href="./">Watch a run first</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="in-h">
+    <h2 id="in-h">Your tenant</h2>
+    <form class="calc" id="calc" novalidate>
+      <fieldset>
+        <legend>Licensing</legend>
+        <div class="field">
+          <label for="employees">Employees</label>
+          <input id="employees" type="number" min="1" step="1" value="750" inputmode="numeric">
+          <p class="hint">750 is the mid-market scenario in the Rejewski ROI model.</p>
+        </div>
+        <div class="field">
+          <label for="mfa-low">MFA licensing, per user per month, low ($)</label>
+          <input id="mfa-low" type="number" min="0" step="0.5" value="3">
+        </div>
+        <div class="field">
+          <label for="mfa-high">MFA licensing, per user per month, high ($)</label>
+          <input id="mfa-high" type="number" min="0" step="0.5" value="6">
+          <p class="hint">Vendor list pricing. <span class="conf conf-low">LOW confidence</span></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The read window</legend>
+        <div class="field">
+          <label for="readers">Accounts that hold a role able to read Conditional Access policies</label>
+          <input id="readers" type="number" min="0" step="1" placeholder="Your count" inputmode="numeric">
+          <p class="hint">Count active assignments of Security Reader, Global Reader, Security Administrator, Conditional Access Administrator, and Global Secure Access Administrator, the roles Microsoft documents for this read.</p>
+        </div>
+        <div class="field">
+          <label for="dwell">Days an attacker is inside before containment</label>
+          <input id="dwell" type="number" min="0" step="1" value="14">
+          <p class="hint">Global median dwell time, Mandiant M-Trends 2026. <span class="conf conf-high">HIGH within Mandiant's population</span></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your assumptions (needed for any dollar figure)</legend>
+        <div class="field">
+          <label for="breach">Breach cost you plan against ($)</label>
+          <input id="breach" type="number" min="0" step="1000" placeholder="Your figure">
+          <p class="hint">For context only: IBM's 2026 global average is $4.99M. <span class="conf conf-high">HIGH</span></p>
+        </div>
+        <div class="field">
+          <label for="likelihood">Annual likelihood of that breach (%)</label>
+          <input id="likelihood" type="number" min="0" max="100" step="0.1" placeholder="Your estimate">
+        </div>
+        <div class="field">
+          <label for="reduction">How much closing the gaps cuts that likelihood (%)</label>
+          <input id="reduction" type="number" min="0" max="100" step="1" placeholder="Your estimate">
+        </div>
+        <div class="field">
+          <label for="fixcost">Annual cost of the fixes ($, optional)</label>
+          <input id="fixcost" type="number" min="0" step="100" placeholder="Optional">
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h">Results</h2>
+    <div class="results" aria-live="polite">
+      <div class="result">
+        <div class="label">MFA licensing per year</div>
+        <div class="value" id="out-mfa">-</div>
+        <div class="note">Employees x monthly price x 12.</div>
+      </div>
+      <div class="result">
+        <div class="label">Unseen read window</div>
+        <div class="value" id="out-window">-</div>
+        <div class="note" id="out-window-note">Enter your reader-role count.</div>
+      </div>
+      <div class="result yours">
+        <div class="label">Expected loss avoided per year (your assumptions)</div>
+        <div class="value" id="out-avoided">-</div>
+        <div class="note" id="out-avoided-note">Enter your breach cost, likelihood, and reduction.</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why the read window matters</h2>
+    <p>Microsoft reports that MFA blocks more than 99.2% of account compromise attacks. An attacker who gets in anyway, through a stolen session or an exploited vulnerability, can read your Conditional Access policies with any of the reader roles above, and neither the Microsoft Entra audit log nor the Microsoft Purview audit log records the read. Each reader-role account is a way to that map, for as long as the attacker stays inside.</p>
+    <p>Rejewski shows what one of those accounts reads in your own tenant, finding by finding, with the control that closes each one. <a href="./">Watch a run</a>.</p>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Figure</th><th>Source</th><th>Confidence</th></tr></thead>
+        <tbody>
+          <tr><td>$4.99M global average breach cost (context only)</td><td><a href="https://www.ibm.com/reports/data-breach" rel="noopener">IBM Cost of a Data Breach 2026</a></td><td><span class="conf conf-high">HIGH</span></td></tr>
+          <tr><td>14-day global median dwell time</td><td><a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026" rel="noopener">Mandiant M-Trends 2026</a></td><td><span class="conf conf-high">HIGH</span>, IR-engaged population</td></tr>
+          <tr><td>MFA blocks more than 99.2% of account compromise attacks</td><td><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener">Microsoft Learn, mandatory MFA</a></td><td><span class="conf conf-high">HIGH</span>, vendor-published, independently corroborated</td></tr>
+          <tr><td>Roles that can read Conditional Access policies</td><td><a href="https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-policies?view=graph-rest-1.0" rel="noopener">Microsoft Graph, List policies</a></td><td>Microsoft documentation</td></tr>
+          <tr><td>$3 to $6 per user per month for MFA</td><td>Vendor list pricing</td><td><span class="conf conf-low">LOW</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Figures last checked against their primary sources on Oct 12, 2026. The full model, with its confidence bands and vendor-bias notes, is <a href="https://github.com/Cloud-Harbor-Consulting-LLC/rejewski/blob/main/docs/phs-security-roi-model-v0.1.md">in the repo</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Rejewski is open source under the MIT license, built by <a href="https://www.cloudharborconsulting.cloud">Cloud Harbor Consulting</a>. This calculator runs entirely in your browser and sends nothing anywhere.</p>
+  </div>
+</footer>
+<script src="assets/calculator.js"></script>
+</body>
+</html>

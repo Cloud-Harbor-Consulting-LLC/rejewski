@@ -4,6 +4,8 @@ Read-only Microsoft 365 adversary-emulation toolkit. A friendly threat actor tha
 
 > **Status:** v1.0.1, released Thu Nov 5, 2026 (v1.0 launched Mon Oct 26, 2026). See the [release notes](docs/release-notes-v1.0.1.md) and the [CHANGELOG](CHANGELOG.md).
 
+> **Try it without installing:** watch a lab run replayed in your browser, read its 10 findings, and price the gap at [www.rejewski.dev](https://www.rejewski.dev).
+
 ## What it does
 
 Rejewski is a set of read-only Microsoft Graph tools. They sign in as a test account in a tenant the operator owns or is authorized to assess, and record what that account can read. Every run needs a Rules of Engagement consent record for that tenant before the first token request (G-1). The evidence in this repo comes from the lab tenant. Each run:

@@ -1,0 +1,98 @@
+name: Deploy try-it site to Azure Static Web Apps
+
+# Publishes site/ (the try-it page and the ROI calculator) on merge to main. Each pull
+# request that touches the site gets its own preview address, posted as a comment, and the
+# preview is removed when the pull request closes.
+#
+# The address and custom domain live in Azure, never in this file, so a fork inherits
+# neither. Without the deployment token (a fork, or a Dependabot pull request) the site is
+# still assembled and checked, and the deploy step is skipped.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'docs/reports/**'
+      - 'scripts/build_site_data.py'
+      - '.github/workflows/swa.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'docs/reports/**'
+      - 'scripts/build_site_data.py'
+      - '.github/workflows/swa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write # The deploy action comments the preview address on the pull request.
+
+concurrency:
+  group: swa-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+env:
+  # The run the site shows. Its consolidated replay log, finding records, and report must
+  # be committed (samples/replay-log, samples/finding-triage, docs/reports).
+  SITE_RUN_ID: R023
+
+jobs:
+  deploy:
+    name: Assemble and deploy
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # The committed run.json must match the replay log it is built from.
+      - name: Check site data is current
+        run: python scripts/build_site_data.py --run-id "$SITE_RUN_ID" --check
+
+      # The full report is an evidence file; it is copied in unchanged at deploy time
+      # rather than committed twice.
+      - name: Add the run report
+        run: |
+          mkdir -p site/report
+          cp "docs/reports/replay-report-${SITE_RUN_ID}.html" site/report/index.html
+
+      - name: Deploy
+        if: env.HAS_TOKEN == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          production_branch: main
+          app_location: site
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true
+          config_file_location: site
+
+      - name: No deployment token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::No deployment token is available to this run, so the site was assembled and checked but not deployed."
+
+  close:
+    name: Remove preview
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+    steps:
+      - name: Remove preview
+        if: env.HAS_TOKEN == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
+          app_location: ''

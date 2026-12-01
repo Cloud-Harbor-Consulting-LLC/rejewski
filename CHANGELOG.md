@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Try-it site (www.rejewski.dev).** `site/`: a page that replays a lab run in the browser at the timing in its replay log
+  (counts only), with the surfaces read and the 10 findings and their controls, and an ROI calculator that follows the ROI
+  model's rule of no dollar figure without the reader's own breach cost, likelihood, and reduction. `scripts/build_site_data.py`
+  builds `site/data/run.json` from a consolidated replay log and its finding records, dropping tenant and object IDs, account
+  names, query strings, and error bodies; `tests/test_build_site_data.py` checks that and that the committed data is current.
+  `.github/workflows/swa.yml` deploys to Azure Static Web Apps (Free) on merge to main, with a preview per pull request, and
+  copies the run's report (an evidence file) in at deploy time. The address lives in Azure, not in the repo.
+
 - **R023: Launch W5 weekly end-to-end run (Mon Nov 30, held over from Sat Nov 28).** All 15 tool surfaces against the
   lab tenant under the G-1 consent gate (v2 self-test record) and the G-8 teardown. `samples/replay-log/R023.json`: 32
   entries (consent first; 1 ROPC sign-in + 15 silent reuses; 15 graph calls, 14 surfaces success + the documented inbox

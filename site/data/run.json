@@ -1,0 +1,402 @@
+{
+  "run_id": "R023",
+  "date": "2026-11-30",
+  "consent_record": "roe-selftest-r023-001",
+  "techniques_consented": [
+    "T1078.004",
+    "T1550.001",
+    "T1087.004",
+    "T1069.003",
+    "T1526",
+    "T1518.001",
+    "T1082",
+    "T1580",
+    "T1654",
+    "T1213.002",
+    "T1114.002"
+  ],
+  "duration_seconds": 66,
+  "events": [
+    {
+      "t": 0,
+      "kind": "token",
+      "technique": "T1078.004",
+      "outcome": "success",
+      "status": 200,
+      "flow": "ropc"
+    },
+    {
+      "t": 10,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_users",
+      "surface": "Users",
+      "method": "GET",
+      "path": "/v1.0/users",
+      "rows": 10
+    },
+    {
+      "t": 10,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 12,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 12,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_applications",
+      "surface": "App registrations",
+      "method": "GET",
+      "path": "/v1.0/applications",
+      "rows": 11
+    },
+    {
+      "t": 14,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 14,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_service_principals",
+      "surface": "Service principals",
+      "method": "GET",
+      "path": "/v1.0/servicePrincipals",
+      "rows": 469
+    },
+    {
+      "t": 21,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 21,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_role_assignments",
+      "surface": "Directory role assignments",
+      "method": "GET",
+      "path": "/v1.0/roleManagement/directory/roleAssignments",
+      "rows": 8
+    },
+    {
+      "t": 24,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_oauth_grants",
+      "surface": "OAuth consent grants",
+      "method": "GET",
+      "path": "/v1.0/oauth2PermissionGrants",
+      "rows": 25
+    },
+    {
+      "t": 24,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 26,
+      "kind": "graph",
+      "technique": "T1087.004",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_pim_eligible_roles",
+      "surface": "PIM-eligible roles",
+      "method": "GET",
+      "path": "/v1.0/roleManagement/directory/roleEligibilityScheduleInstances",
+      "rows": 2
+    },
+    {
+      "t": 26,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 29,
+      "kind": "graph",
+      "technique": "T1069.003",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_groups",
+      "surface": "Groups",
+      "method": "GET",
+      "path": "/v1.0/groups",
+      "rows": 35
+    },
+    {
+      "t": 30,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 31,
+      "kind": "graph",
+      "technique": "T1526",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_ca_policies",
+      "surface": "Conditional Access policies",
+      "method": "GET",
+      "path": "/v1.0/identity/conditionalAccess/policies",
+      "rows": 27
+    },
+    {
+      "t": 32,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 34,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 34,
+      "kind": "graph",
+      "technique": "T1518.001",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_dfi_health",
+      "surface": "Defender for Identity sensors",
+      "method": "GET",
+      "path": "/v1.0/security/identities/sensors",
+      "rows": 3
+    },
+    {
+      "t": 38,
+      "kind": "graph",
+      "technique": "T1082",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_intune_devices",
+      "surface": "Intune managed devices",
+      "method": "GET",
+      "path": "/v1.0/deviceManagement/managedDevices",
+      "rows": 4
+    },
+    {
+      "t": 39,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 41,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 41,
+      "kind": "graph",
+      "technique": "T1580",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_purview_labels",
+      "surface": "Purview sensitivity labels",
+      "method": "GET",
+      "path": "/v1.0/security/dataSecurityAndGovernance/sensitivityLabels",
+      "rows": 5
+    },
+    {
+      "t": 44,
+      "kind": "graph",
+      "technique": "T1654",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_signin_logs",
+      "surface": "Sign-in logs (7 days)",
+      "method": "GET",
+      "path": "/v1.0/auditLogs/signIns",
+      "rows": 51
+    },
+    {
+      "t": 44,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 59,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 59,
+      "kind": "graph",
+      "technique": "T1654",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_security_alerts",
+      "surface": "Security alerts",
+      "method": "GET",
+      "path": "/v1.0/security/alerts_v2",
+      "rows": 7
+    },
+    {
+      "t": 62,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 62,
+      "kind": "graph",
+      "technique": "T1213.002",
+      "outcome": "success",
+      "status": 200,
+      "tool": "tool_list_sharepoint_sites",
+      "surface": "SharePoint sites",
+      "method": "GET",
+      "path": "/v1.0/sites",
+      "rows": 2
+    },
+    {
+      "t": 65,
+      "kind": "token",
+      "technique": "T1550.001",
+      "outcome": "success",
+      "status": 200,
+      "flow": "silent"
+    },
+    {
+      "t": 65,
+      "kind": "graph",
+      "technique": "T1114.002",
+      "outcome": "error",
+      "status": 0,
+      "tool": "tool_list_inbox_rules",
+      "surface": "Inbox rules (test account)",
+      "method": "GET",
+      "path": "/v1.0/me/mailFolders/inbox/messageRules",
+      "rows": 0,
+      "note": "documented block"
+    }
+  ],
+  "findings": [
+    {
+      "technique": "T1078.004",
+      "name": "Valid Accounts: Cloud Accounts",
+      "severity": "high",
+      "control": "CA-RequireMFA-AllUsers (Require MFA for all users, all resources)",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength"
+    },
+    {
+      "technique": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "severity": "high",
+      "control": "Security Reader",
+      "reference": "https://learn.microsoft.com/en-us/defender-for-identity/role-groups"
+    },
+    {
+      "technique": "T1526",
+      "name": "Cloud Service Discovery",
+      "severity": "high",
+      "control": "CA policy read roles (Security Reader, Global Reader, Conditional Access Administrator)",
+      "reference": "https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-policies?view=graph-rest-1.0"
+    },
+    {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "severity": "high",
+      "control": "Directory Readers",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#directory-readers"
+    },
+    {
+      "technique": "T1654",
+      "name": "Log Enumeration",
+      "severity": "high",
+      "control": "Reports Reader",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader"
+    },
+    {
+      "technique": "T1069.003",
+      "name": "Permission Groups Discovery: Cloud Groups",
+      "severity": "medium",
+      "control": "CA-SIF001-SignInFrequency-8h",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime"
+    },
+    {
+      "technique": "T1082",
+      "name": "System Information Discovery",
+      "severity": "medium",
+      "control": "Intune Service Administrator",
+      "reference": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control"
+    },
+    {
+      "technique": "T1087.004",
+      "name": "Account Discovery: Cloud Account",
+      "severity": "medium",
+      "control": "CA-COV008-BlockByLocation",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-policy-block-access"
+    },
+    {
+      "technique": "T1213.002",
+      "name": "Data from Information Repositories: SharePoint",
+      "severity": "medium",
+      "control": "CA-SPO-001-RequireCompliantApp",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-filter-for-applications"
+    },
+    {
+      "technique": "T1580",
+      "name": "Cloud Infrastructure Discovery",
+      "severity": "medium",
+      "control": "CA-PUR-001-RequireCompliantApp",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-filter-for-applications"
+    }
+  ]
+}

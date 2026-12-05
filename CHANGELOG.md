@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.github/workflows/swa.yml` deploys to Azure Static Web Apps (Free) on merge to main, with a preview per pull request, and
   copies the run's report (an evidence file) in at deploy time. The address lives in Azure, not in the repo.
 
+- **R024: Launch W6 weekly end-to-end run (Sat Dec 5).** All 15 tool surfaces against the lab tenant under the G-1
+  consent gate (v2 self-test record) and the G-8 teardown. `samples/replay-log/R024.json`: 34 entries (consent first;
+  1 ROPC sign-in + 16 silent reuses; 16 graph calls, 14 surfaces success + the documented inbox block + 1 sign-in-log
+  timeout). The sign-in's token was checked to carry the test account's Security Reader and Directory Readers roles
+  before any tool ran. Same 10 findings as R017 to R023 (5 high, 5 medium); 10 triage records and
+  `docs/reports/replay-report-R024.html`. `tool_signin_logs` timed out at the default 7-day window and then returned 0
+  sign-ins over a 1-day window (`--days 1`). Tenant drift since R023: Conditional Access policies 27 → 28. The try-it
+  site still shows R023. The canonical aliases stay on R017.
+
 - **R023: Launch W5 weekly end-to-end run (Mon Nov 30, held over from Sat Nov 28).** All 15 tool surfaces against the
   lab tenant under the G-1 consent gate (v2 self-test record) and the G-8 teardown. `samples/replay-log/R023.json`: 32
   entries (consent first; 1 ROPC sign-in + 15 silent reuses; 15 graph calls, 14 surfaces success + the documented inbox

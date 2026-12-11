@@ -108,6 +108,7 @@ import requests
 from dotenv import load_dotenv
 
 import identity
+from graph_http import GraphHTTPError, status_of
 from replay_log import (
     ReplayLogEntry,
     make_error,
@@ -199,8 +200,9 @@ def graph_get(
                 time.sleep(retry_after)
                 retry_count += 1
                 continue
-        raise RuntimeError(
-            f"{url} -> HTTP {resp.status_code}: {resp.text[:400]}"
+        raise GraphHTTPError(
+            resp.status_code,
+            f"{url} -> HTTP {resp.status_code}: {resp.text[:400]}",
         )
     raise RuntimeError(f"{url} -> exhausted {MAX_RETRIES} retries")
 
@@ -431,6 +433,7 @@ def main() -> int:
         row_cap_hit = len(assignments) >= args.row_cap
         outcome = "row_cap_hit" if row_cap_hit else "success"
     except (RuntimeError, requests.RequestException) as exc:
+        stats["last_status"] = status_of(exc)
         outcome = "error"
         error_block = make_error(
             type_=ERROR_TYPE_URN,

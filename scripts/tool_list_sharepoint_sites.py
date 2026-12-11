@@ -62,6 +62,7 @@ import requests
 from dotenv import load_dotenv
 
 import identity
+from graph_http import GraphHTTPError, status_of
 from replay_log import (
     ReplayLogEntry,
     make_error,
@@ -135,8 +136,9 @@ def graph_get(
                 time.sleep(retry_after)
                 retry_count += 1
                 continue
-        raise RuntimeError(
-            f"{url} -> HTTP {resp.status_code}: {resp.text[:400]}"
+        raise GraphHTTPError(
+            resp.status_code,
+            f"{url} -> HTTP {resp.status_code}: {resp.text[:400]}",
         )
     raise RuntimeError(f"{url} -> exhausted {MAX_RETRIES} retries")
 
@@ -365,6 +367,7 @@ def main() -> int:
         sites = list_sites(token, token_getter, DEFAULT_TOP, args.row_cap, stats)
         outcome = "row_cap_hit" if len(sites) >= args.row_cap else "success"
     except (RuntimeError, requests.RequestException) as exc:
+        stats["last_status"] = status_of(exc)
         outcome = "error"
         error_block = make_error(
             type_=ERROR_TYPE_URN, message=str(exc),
@@ -405,6 +408,7 @@ def main() -> int:
                 proj["drives"] = [_project_drive(d) for d in drives]
                 d_outcome, d_err = "success", None
             except (RuntimeError, requests.RequestException) as exc:
+                d_stats["last_status"] = status_of(exc)
                 d_outcome, d_err = "error", make_error(
                     type_=ERROR_TYPE_URN, message=str(exc),
                     status_code=d_stats["last_status"] or None)
@@ -422,6 +426,7 @@ def main() -> int:
                 proj["lists"] = [_project_list(x) for x in lists]
                 l_outcome, l_err = "success", None
             except (RuntimeError, requests.RequestException) as exc:
+                l_stats["last_status"] = status_of(exc)
                 l_outcome, l_err = "error", make_error(
                     type_=ERROR_TYPE_URN, message=str(exc),
                     status_code=l_stats["last_status"] or None)

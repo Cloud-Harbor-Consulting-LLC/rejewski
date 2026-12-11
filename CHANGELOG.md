@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Failed Graph calls now record their real HTTP status.** Each tool's `graph_get` raised a plain `RuntimeError`, so a
+  403, 404 or exhausted 429 was logged with `response.status_code` 0 and no `error.status_code`; the status survived
+  only in the message text. `scripts/graph_http.py` adds `GraphHTTPError`, which carries the status (and still
+  subclasses `RuntimeError`), and all 15 tools record it in both fields. A network failure with no HTTP response
+  (timeout, connection error) stays 0. Earlier replay logs are append-only and keep their 0 values; the status is in
+  their message text. `tests/test_graph_http_status.py` covers every tool and one error path end to end.
+
 ### Added
 
 - **Try-it site (www.rejewski.dev).** `site/`: a page that replays a lab run in the browser at the timing in its replay log

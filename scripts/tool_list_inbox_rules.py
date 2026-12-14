@@ -291,6 +291,7 @@ def main() -> int:
             password=password,
             replay_log_dir=replay_log_dir,
             run_id=args.run_id,
+            technique_id=TECHNIQUE_ID,
         )
         return result["access_token"]
 

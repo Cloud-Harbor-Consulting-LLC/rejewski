@@ -155,6 +155,7 @@ def acquire_token(
     password: str | None = None,
     replay_log_dir: Path | None = None,
     run_id: str | None = None,
+    technique_id: str | None = None,
 ) -> dict[str, Any]:
     """Acquire a delegated Graph access token (silent reuse → ROPC fallback).
 
@@ -167,11 +168,16 @@ def acquire_token(
     must hold a consent record in the replay-log directory that names tenant_id
     for run_id. roe_gate.ConsentError (a RuntimeError) is raised otherwise, and
     no token is requested.
+
+    C015 technique scope: each tool passes its TECHNIQUE_ID. The record must list it
+    and T1078.004 (the sign-in), and T1550.001 before a cached token is reused, for
+    every tenant, the lab included. A refusal happens before any network call.
     """
-    roe_gate.authorize_run(
+    consent = roe_gate.authorize_run(
         run_id=run_id,
         tenant_id=tenant_id,
         log_dir=replay_log_dir if replay_log_dir is not None else DEFAULT_LOG_DIR,
+        technique_id=technique_id,
     )
     requested_scopes = list(scopes) if scopes else list(GRAPH_SCOPE_DEFAULT)
     cache_path = _resolve_cache_path(actor_upn)
@@ -195,6 +201,10 @@ def acquire_token(
             if a.get("username", "").lower() == actor_upn.lower()
         ]
         if accounts:
+            if technique_id is not None:
+                # Silent reuse is its own technique (T1550.001); refuse before the
+                # refresh-token request leaves the machine.
+                roe_gate.require_technique(consent, roe_gate.REUSE_TECHNIQUE)
             silent = app.acquire_token_silent_with_error(
                 scopes=requested_scopes, account=accounts[0]
             )
@@ -234,6 +244,10 @@ def acquire_token(
             outcome = "success"
 
         correlation_id = result.get("correlation_id")
+    except roe_gate.ConsentError:
+        # A consent refusal (C015 silent-reuse check) is not a sign-in attempt: no token
+        # request left the machine, so no token_event is recorded.
+        raise
     except Exception as exc:
         outcome = "error"
         error_block = make_error(

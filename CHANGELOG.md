@@ -28,6 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.github/workflows/swa.yml` deploys to Azure Static Web Apps (Free) on merge to main, with a preview per pull request, and
   copies the run's report (an evidence file) in at deploy time. The address lives in Azure, not in the repo.
 
+- **R025: Launch W7 weekly end-to-end run (run Mon Dec 14; the Sat Dec 12 slot was missed).** All 15 tool surfaces
+  against the lab tenant under the G-1 consent gate (v2 self-test record) and the G-8 teardown.
+  `samples/replay-log/R025.json`: 32 entries (consent first; 1 ROPC sign-in + 15 silent reuses; 15 graph calls,
+  14 surfaces success + the documented inbox block). The sign-in's token was checked to carry the test account's
+  Security Reader and Directory Readers roles before any tool ran. First weekly run with the failed-call status fix
+  (#156): the inbox-rules block now records HTTP 404 instead of 0. Same 10 findings as R017 to R024 (5 high,
+  5 medium); 10 triage records and `docs/reports/replay-report-R025.html`. `tool_signin_logs` completed at the
+  default 7-day window (35 sign-ins). Tenant drift since R024: users 10 → 11, service principals 469 → 470,
+  security alerts 7 → 8. The try-it site still shows R023. The canonical aliases stay on R017.
+
 - **R024: Launch W6 weekly end-to-end run (Sat Dec 5).** All 15 tool surfaces against the lab tenant under the G-1
   consent gate (v2 self-test record) and the G-8 teardown. `samples/replay-log/R024.json`: 34 entries (consent first;
   1 ROPC sign-in + 16 silent reuses; 16 graph calls, 14 surfaces success + the documented inbox block + 1 sign-in-log

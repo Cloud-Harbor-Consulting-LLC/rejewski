@@ -1,0 +1,19 @@
+{
+  "finding_id": "ft-t1654-r025-log-enumeration-001",
+  "technique_id": "T1654",
+  "technique_name": "Log Enumeration",
+  "run_id": "R025",
+  "severity": "high",
+  "confidence": "high",
+  "control_mapping_id": "ft1654-rbac-reports-reader-001",
+  "evidence": [
+    "samples/replay-log/R025.json"
+  ],
+  "triage_status": "open",
+  "notes": "Log enumeration across two surfaces in R025, both success on the first attempt. tool_signin_logs returned 35 sign-in records over the default 7-day window (R024 timed out at 7 days, then returned 0 over 1 day). tool_list_security_alerts returned 8 alerts (7 in R024). High per rubric v1.0 (defensive-evasion escalator: an authorized read of the defender's sign-in/alert surface). Recurring. Cross-references Reports Reader (RBAC).",
+  "triage_metadata": {
+    "created_utc": "2026-12-14T00:00:00Z",
+    "author": "rejewski",
+    "schema_version": "0.1"
+  }
+}

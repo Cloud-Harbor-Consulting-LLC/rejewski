@@ -28,7 +28,8 @@ RUN_ID = "R-TEST"
 def _write_consent(d: Path, *, run_id: str = RUN_ID, tenant_id: str = TENANT_ID) -> None:
     """G-1 (ADR 0008): acquire_token needs the run's consent record in the log dir."""
     (d / f"consent-{run_id}.json").write_text(
-        json.dumps({"event": "consent.granted", "run_id": run_id, "tenant_id": tenant_id}),
+        json.dumps({"event": "consent.granted", "run_id": run_id, "tenant_id": tenant_id,
+                    "techniques": ["T1078.004", "T1550.001"]}),
         encoding="utf-8",
     )
 

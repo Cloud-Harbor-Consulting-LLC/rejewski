@@ -66,7 +66,10 @@ of which can only *deny*, never widen:
 - **Technique subset.** The run's confirmed `techniques` MUST be a subset of the technique
   classes enumerated in `scope.surface`. A technique not in the agreed surface is refused at the
   consent prompt, exactly as an out-of-allowlist technique is refused for a self-test
-  (roe-consent-flow.md §6, ADR 0001 §3).
+  (roe-consent-flow.md §6, ADR 0001 §3). In code (since 2026-12-14, C015), every tool names its
+  technique and `scripts/roe_gate.py` refuses any technique the record's `techniques` list does
+  not contain, before the first token request; the record must also list T1078.004 and, for token
+  reuse, T1550.001. Matching `techniques` to the plain-language `scope.surface` stays a review step.
 - **Authorization window.** The run's `confirmed_at` must fall within
   `[authorization.effective_date, authorization.expiry_date]`. Outside the window the run is
   unauthorized even if every other check passes.
@@ -164,8 +167,6 @@ records.
 
 Deliberately **not** enabled by this document:
 
-- **Technique-scope enforcement in code.** §3's technique-subset check is a review step today;
-  `scripts/roe_gate.py` enforces the tenant and the authorization window, not the technique list.
 - **Writing to SharePoint directly.** The workbook remains Derek's manual system of record; the
   v2 record is a JSON artifact a human transcribes from (or into) it.
 - **Any write, credential-modification, or tenant-app-registration capability.** Barred for all

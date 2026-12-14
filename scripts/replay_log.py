@@ -266,15 +266,28 @@ def write_entry(entry: ReplayLogEntry, *, log_dir: Path | None = None) -> Path:
         raise ValueError(
             f"tenant lock (G-1): tenant_id must be a tenant GUID, got {entry.tenant_id!r}"
         )
+    gate_dir = log_dir if log_dir is not None else DEFAULT_LOG_DIR
     if not roe_gate.is_lab_tenant(entry.tenant_id):
         try:
             roe_gate.authorize_run(
                 run_id=entry.run_id,
                 tenant_id=entry.tenant_id,
-                log_dir=log_dir if log_dir is not None else DEFAULT_LOG_DIR,
+                log_dir=gate_dir,
+                technique_id=entry.technique_id,
             )
         except roe_gate.ConsentError as exc:
             raise ValueError(f"tenant lock (G-1): {exc}") from exc
+    elif entry.run_id:
+        # C015 backstop on the lab tenant: when the run has a consent record, the
+        # entry's technique must be one it lists. Lab entries with no run ID or no
+        # record (offline paths, tests) are recorded as before; a live tool cannot
+        # reach Graph without a record, because acquire_token requires one.
+        records = roe_gate.find_consent_records(entry.run_id, gate_dir)
+        if records:
+            try:
+                roe_gate.require_technique(records[-1], entry.technique_id)
+            except roe_gate.ConsentError as exc:
+                raise ValueError(f"technique scope (G-1): {exc}") from exc
     # G-1 read-only enforcement: a graph_call must be a GET. A token_event carries
     # the legitimate POST to the OAuth token endpoint and is exempt. This is the
     # active write-verb guard — a graph_call recorded with POST/PATCH/PUT/DELETE is

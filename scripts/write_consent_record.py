@@ -96,8 +96,14 @@ def build_consent_record(
     prompt_emitted_at: Optional[str] = None,
     confirmed_at: Optional[str] = None,
     created_utc: Optional[str] = None,
+    write_techniques: Optional[list[str]] = None,
 ) -> dict:
-    """Build a v2 consent record.
+    """Build a v2 consent record, or a v3 record when write_techniques is given.
+
+    v3 (schemas/roe-consent/v3.json, backlog C015) adds scope.write_acknowledged and
+    scope.write_techniques. Every write technique must also be in techniques; a
+    non-empty list sets write_acknowledged true, an empty list records an explicit
+    read-only v3 record.
 
     For engagement_type == 'self_test' the counterparty block is auto-populated with an explicit
     self-test marker (never blank/null, per AC4); tenant_id and counterparty_contact_email are required.
@@ -144,8 +150,24 @@ def build_consent_record(
             "contact_email": counterparty_contact_email,
         }
 
+    scope: dict = {
+        "surface": scope_surface,
+        "summary": scope_summary,
+    }
+    schema_version = "2"
+    if write_techniques is not None:
+        not_consented = [t for t in write_techniques if t not in techniques]
+        if not_consented:
+            raise ValueError(
+                "--write-techniques must be a subset of --techniques; not in --techniques: "
+                + ", ".join(not_consented)
+            )
+        schema_version = "3"
+        scope["write_acknowledged"] = bool(write_techniques)
+        scope["write_techniques"] = list(dict.fromkeys(write_techniques))
+
     return {
-        "schema_version": "2",
+        "schema_version": schema_version,
         "event": event,
         "run_id": run_id,
         "tenant_id": tenant_id,
@@ -162,10 +184,7 @@ def build_consent_record(
             "status": status,
         },
         "counterparty": counterparty,
-        "scope": {
-            "surface": scope_surface,
-            "summary": scope_summary,
-        },
+        "scope": scope,
         "authorization": {
             "signed_by_provider": signed_by_provider,
             "signed_by_counterparty": signed_by_counterparty,
@@ -216,7 +235,10 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     p.add_argument("--counterparty-contact-email",
                    help="Contact email (self-test default: $REJEWSKI_OPERATOR_EMAIL).")
     p.add_argument("--signed-by-counterparty")
-    p.add_argument("--output", required=True, help="Path to write the v2 record JSON.")
+    p.add_argument("--write-techniques", nargs="*", default=None,
+                   help="Techniques allowed to change the tenant (v3 record, C015). Each must also be "
+                        "in --techniques. Pass the flag with no values for an explicit read-only v3 record.")
+    p.add_argument("--output", required=True, help="Path to write the record JSON.")
     p.add_argument("--emit-v1-core", action="store_true",
                    help="Also write the v1 replay-log-embedded core next to --output (.v1-core.json).")
     args = p.parse_args(argv)
@@ -255,6 +277,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             counterparty_contact_name=args.counterparty_contact_name,
             counterparty_contact_email=args.counterparty_contact_email,
             signed_by_counterparty=args.signed_by_counterparty,
+            write_techniques=args.write_techniques,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -263,7 +286,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {output}: v2 consent record {record['archive']['record_id']}", file=sys.stderr)
+    print(f"wrote {output}: v{record['schema_version']} consent record {record['archive']['record_id']}", file=sys.stderr)
 
     if args.emit_v1_core:
         core_path = output.with_suffix(".v1-core.json")

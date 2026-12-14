@@ -181,3 +181,43 @@ def test_builder_selftest_requires_tenant_and_contact_email():
     kwargs.pop("counterparty_contact_email")
     with pytest.raises(ValueError, match="tenant_id, counterparty_contact_email"):
         wcr.build_consent_record(**kwargs)
+
+
+# ---- v3: explicit write acknowledgment (C015) -----------------------------------------
+
+V3_SCHEMA = REPO_ROOT / "schemas" / "roe-consent" / "v3.json"
+_V3 = Draft202012Validator(json.loads(V3_SCHEMA.read_text(encoding="utf-8")), format_checker=FormatChecker())
+
+
+def test_builder_without_write_techniques_stays_v2():
+    rec = wcr.build_consent_record(**_selftest_kwargs())
+    assert rec["schema_version"] == "2"
+    assert "write_acknowledged" not in rec["scope"]
+    _V2.validate(rec)
+
+
+def test_builder_with_write_techniques_emits_valid_v3():
+    kwargs = _selftest_kwargs()
+    kwargs["techniques"] = list(kwargs["techniques"]) + ["T1098.001"]
+    rec = wcr.build_consent_record(**kwargs, write_techniques=["T1098.001"])
+    assert rec["schema_version"] == "3"
+    assert rec["scope"]["write_acknowledged"] is True
+    assert rec["scope"]["write_techniques"] == ["T1098.001"]
+    _V3.validate(rec)
+    assert not _V2.is_valid(rec)
+
+
+def test_builder_empty_write_techniques_is_read_only_v3():
+    rec = wcr.build_consent_record(**_selftest_kwargs(), write_techniques=[])
+    assert rec["scope"] == {**rec["scope"], "write_acknowledged": False, "write_techniques": []}
+    _V3.validate(rec)
+
+
+def test_builder_refuses_write_technique_not_in_techniques():
+    with pytest.raises(ValueError, match="subset of --techniques"):
+        wcr.build_consent_record(**_selftest_kwargs(), write_techniques=["T1136.003"])
+
+
+def test_v2_record_does_not_validate_against_v3():
+    rec = wcr.build_consent_record(**_selftest_kwargs())
+    assert not _V3.is_valid(rec)

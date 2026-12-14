@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The consent gate now enforces technique scope (C015; ADR 0008 §5.2, ADR 0009 item 3).** Every tool passes its
+  `TECHNIQUE_ID` to `identity.acquire_token`, and `roe_gate.authorize_run` refuses a technique the run's consent record
+  does not list, on every tenant, the lab included. The record must also list T1078.004 (the sign-in), and T1550.001
+  before a cached token is reused. Refusals happen before any network call and write no evidence. `replay_log.write_entry`
+  checks each entry's technique against the run's record as the backstop.
+- **v3 consent record (`schemas/roe-consent/v3.json`).** v2 plus `scope.write_acknowledged` and `scope.write_techniques`,
+  the explicit write acknowledgment ADR 0009 requires before Stage 2. `write_consent_record.py --write-techniques` emits it
+  and refuses a write technique not in `--techniques`; `roe_gate.authorize_write` checks it. No shipped tool writes, and
+  the GET-only guard in `replay_log` is unchanged. v1 and v2 records stay valid and authorize reads only.
+- **Upgrade note:** a consent record must now list T1078.004 and T1550.001 alongside each tool's technique. The README
+  quickstart example is updated; the weekly self-test records already list all 11 techniques.
+
 ### Fixed
 
 - **Failed Graph calls now record their real HTTP status.** Each tool's `graph_get` raised a plain `RuntimeError`, so a

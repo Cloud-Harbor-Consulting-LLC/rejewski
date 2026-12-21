@@ -1,0 +1,19 @@
+{
+  "finding_id": "ft-t1518-001-r026-dfi-sensor-health-001",
+  "technique_id": "T1518.001",
+  "technique_name": "Software Discovery: Security Software Discovery",
+  "run_id": "R026",
+  "severity": "high",
+  "confidence": "medium",
+  "control_mapping_id": "ft1518-001-rbac-security-reader-001",
+  "evidence": [
+    "samples/replay-log/R026.json"
+  ],
+  "triage_status": "open",
+  "notes": "Security-software discovery: in R026 tool_dfi_health did NOT complete. GET /security/identities/sensors returned HTTP 401 (code UnknownError, empty message) on the first attempt and on 1 retry about 20 seconds later, with the same token roles (Security Reader, Directory Readers) that returned 3 Defender for Identity sensors in R017 to R025. The cause is not yet established (candidate: a change to the lab tenant's Defender for Identity workspace or license, to be checked in the Defender portal). Severity stays high per rubric v1.0 on the recurring R017 to R025 evidence (defensive-evasion escalator: D=2 detection-coverage map, decision-table row 3); confidence lowered to medium for this run because the read was not reproduced. Cross-references Security Reader (RBAC).",
+  "triage_metadata": {
+    "created_utc": "2026-12-21T00:00:00Z",
+    "author": "rejewski",
+    "schema_version": "0.1"
+  }
+}

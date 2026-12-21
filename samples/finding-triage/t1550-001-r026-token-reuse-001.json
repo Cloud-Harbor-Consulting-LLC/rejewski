@@ -1,0 +1,19 @@
+{
+  "finding_id": "ft-t1550-001-r026-token-reuse-001",
+  "technique_id": "T1550.001",
+  "technique_name": "Use Alternate Authentication Material: Application Access Token",
+  "run_id": "R026",
+  "severity": "high",
+  "confidence": "high",
+  "control_mapping_id": "ft1550-001-rbac-directory-readers-001",
+  "evidence": [
+    "samples/replay-log/R026.json"
+  ],
+  "triage_status": "open",
+  "notes": "Application access token reuse: after the run's single ROPC sign-in, the cached refresh token was silently reused for every later tool call via the MSAL encrypted cache (18 silent token events, all success; 15 in R025. 16 match the 16 tool runs, including the tool_dfi_health retry; the other 2 are not yet explained and are being checked). The consent record listed T1550.001, which the technique-scope gate (C015) now requires before any silent reuse. High per rubric v1.0 (D=3 token material; operates through the authentication control). Recurring. Under the G-8 end-of-run teardown the session ended at consolidation, so the reuse window is this run only. Cross-references Directory Readers (RBAC).",
+  "triage_metadata": {
+    "created_utc": "2026-12-21T00:00:00Z",
+    "author": "rejewski",
+    "schema_version": "0.1"
+  }
+}

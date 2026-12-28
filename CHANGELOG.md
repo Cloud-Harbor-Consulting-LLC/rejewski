@@ -14,8 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Tool 16, `tool_dfi_health_issues` (C023; T1518.001 Surface B).** Reads the open Microsoft Defender for Identity health
   issues (`GET /security/identities/healthIssues`) and reports issue types, severities and counts. Domain names, sensor
   names and issue IDs never reach the evidence JSON or the replay log: free-text fields are not requested, and names are
-  removed from issue titles. Needs `SecurityIdentitiesHealth.Read.All`, a separate consent from the sensor list. No lab
-  run has exercised it yet. Add it to your run loop; the committed runs up to R026 cover 15 surfaces.
+  removed from issue titles. Needs `SecurityIdentitiesHealth.Read.All`, a separate consent from the sensor list. Its first
+  lab call (R027) returned HTTP 403 without that consent. Add it to your run loop; runs up to R026 cover 15 surfaces.
 
 - **The consent gate now enforces technique scope (C015; ADR 0008 §5.2, ADR 0009 item 3).** Every tool passes its
   `TECHNIQUE_ID` to `identity.acquire_token`, and `roe_gate.authorize_run` refuses a technique the run's consent record
@@ -47,6 +47,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   names, query strings, and error bodies; `tests/test_build_site_data.py` checks that and that the committed data is current.
   `.github/workflows/swa.yml` deploys to Azure Static Web Apps (Free) on merge to main, with a preview per pull request, and
   copies the run's report (an evidence file) in at deploy time. The address lives in Azure, not in the repo.
+
+- **R027: Launch W9 weekly end-to-end run (run Mon Dec 28; the Sat Dec 26 slot was missed).** First run with 16 tool
+  surfaces. `samples/replay-log/R027.json`: 34 entries (consent first; 1 ROPC sign-in + 16 silent reuses; 16 graph
+  calls). 14 surfaces succeeded. `tool_dfi_health` read 3 sensors again; the HTTP 401 from R026 did not recur and its
+  cause was not established. `tool_dfi_health_issues` returned HTTP 403: the token lacks
+  `SecurityIdentitiesHealth.Read.All`. The inbox-rules block recorded HTTP 404 as documented. Same 10 findings (5 high,
+  5 medium), T1518.001 confidence back to high; 10 triage records and `docs/reports/replay-report-R027.html`. Tenant
+  drift since R026: groups 35 → 40; Conditional Access policies 28 → 29; security alerts 8 → 1. The
+  try-it site still shows R023. The canonical aliases stay on R017.
 
 - **R026: Launch W8 weekly end-to-end run (run Mon Dec 21; the Sat Dec 19 slot was missed).** All 15 tool surfaces
   against the lab tenant, the first weekly run under the technique-scope gate (C015): the v2 self-test consent

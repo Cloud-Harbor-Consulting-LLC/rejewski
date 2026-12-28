@@ -1,0 +1,19 @@
+{
+  "finding_id": "ft-t1518-001-r027-dfi-sensor-health-001",
+  "technique_id": "T1518.001",
+  "technique_name": "Software Discovery: Security Software Discovery",
+  "run_id": "R027",
+  "severity": "high",
+  "confidence": "high",
+  "control_mapping_id": "ft1518-001-rbac-security-reader-001",
+  "evidence": [
+    "samples/replay-log/R027.json"
+  ],
+  "triage_status": "open",
+  "notes": "Security-software discovery: tool_dfi_health enumerated 3 Defender for Identity sensors (R027), success on the first attempt. All 3 read as disconnected with 1 open medium health issue each. The HTTP 401 that R026 returned on this read did not recur with the same two roles; its cause was not established. Confidence returns to high because the read was reproduced. The second surface, tool_dfi_health_issues (first lab run), returned HTTP 403: the token carried SecurityIdentitiesSensors.Read.All but not SecurityIdentitiesHealth.Read.All, which Microsoft Graph documents as the permission for that call, so issue details were not read. High per rubric v1.0 (defensive-evasion escalator: D=2 detection-coverage map, decision-table row 3). Recurring. Cross-references Security Reader (RBAC).",
+  "triage_metadata": {
+    "created_utc": "2026-12-28T00:00:00Z",
+    "author": "rejewski",
+    "schema_version": "0.1"
+  }
+}

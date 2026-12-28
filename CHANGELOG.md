@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **R028 role test (2026-12-28).** With Security Reader as the only assigned directory role, both Defender for Identity
+  reads (sensor list and open health issues) returned HTTP 200. This is also the first successful lab run of
+  `tool_dfi_health_issues`: 3 open medium issues, all "Sensor stopped communicating". The first 4 calls returned HTTP 401
+  (`TokenIssuedBeforeRevocationTimestamp`) minutes after the account was re-enabled; a later sign-in worked. R028 covers
+  2 surfaces and is not a weekly run.
+
 - **Tool 16, `tool_dfi_health_issues` (C023; T1518.001 Surface B).** Reads the open Microsoft Defender for Identity health
   issues (`GET /security/identities/healthIssues`) and reports issue types, severities and counts. Domain names, sensor
   names and issue IDs never reach the evidence JSON or the replay log: free-text fields are not requested, and names are

@@ -1,0 +1,19 @@
+{
+  "finding_id": "ft-t1518-001-r028-dfi-role-test-001",
+  "technique_id": "T1518.001",
+  "technique_name": "Software Discovery: Security Software Discovery",
+  "run_id": "R028",
+  "severity": "high",
+  "confidence": "high",
+  "control_mapping_id": "ft1518-001-rbac-security-reader-001",
+  "evidence": [
+    "samples/replay-log/R028.json"
+  ],
+  "triage_status": "open",
+  "notes": "Role test, not a weekly run. The token carried Security Reader as its only assigned directory role (no Directory Readers), plus SecurityIdentitiesSensors.Read.All and SecurityIdentitiesHealth.Read.All. tool_dfi_health read 3 sensors, all disconnected; tool_dfi_health_issues read 3 open medium issues, 1 per sensor, all titled 'Sensor stopped communicating'. The first 4 calls returned HTTP 401 with code TokenIssuedBeforeRevocationTimestamp, minutes after the account was re-enabled; both reads succeeded after a later sign-in. This error differs from the R026 HTTP 401 (code UnknownError), whose cause is still not established. High per rubric v1.0 (defensive-evasion escalator: D=2 detection-coverage map, decision-table row 3).",
+  "triage_metadata": {
+    "created_utc": "2026-12-28T00:00:00Z",
+    "author": "rejewski",
+    "schema_version": "0.1"
+  }
+}

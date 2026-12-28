@@ -28,8 +28,8 @@ REQUIRED PRIVILEGE:
     Microsoft Graph documents SecurityIdentitiesHealth.Read.All as the least
     privileged delegated permission for this endpoint. It is a different
     permission from the sensor list's SecurityIdentitiesSensors.Read.All and
-    needs its own admin consent on the borrowed client. The directory role the
-    signed-in account needs has not been established by a Rejewski run yet.
+    needs its own admin consent on the borrowed client. In the lab, an account
+    whose only assigned directory role was Security Reader could read it (R028).
 
 Required environment variables:
     AZURE_TENANT_ID            Target tenant ID (your lab or consented tenant GUID)

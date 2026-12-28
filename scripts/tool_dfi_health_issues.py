@@ -48,7 +48,7 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import requests
 from dotenv import load_dotenv
@@ -147,7 +147,7 @@ def build_url(page_size: int, include_closed: bool) -> str:
     query = {"$top": page_size, "$select": ",".join(SELECT_FIELDS)}
     if not include_closed:
         query["$filter"] = OPEN_FILTER
-    return f"{GRAPH_ENDPOINT}?{urlencode(query, safe='$,')}"
+    return f"{GRAPH_ENDPOINT}?{urlencode(query, safe='$,', quote_via=quote)}"
 
 
 def list_health_issues(

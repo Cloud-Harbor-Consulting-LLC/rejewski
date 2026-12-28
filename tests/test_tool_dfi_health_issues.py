@@ -115,6 +115,7 @@ def test_no_names_or_ids_reach_the_evidence(run):
 def test_requests_open_issues_and_no_free_text_fields(run):
     _, _, _, get, _ = run([FakeResp(200, {"value": []})])
     query = parse_qs(urlparse(get.call_args.args[0]).query)
+    assert "+" not in get.call_args.args[0]  # spaces go out as %20
     assert query["$filter"] == ["Status eq 'open'"]
     selected = query["$select"][0].split(",")
     assert not {"description", "recommendations", "additionalInformation",

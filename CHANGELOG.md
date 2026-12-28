@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Tool 16, `tool_dfi_health_issues` (C023; T1518.001 Surface B).** Reads the open Microsoft Defender for Identity health
+  issues (`GET /security/identities/healthIssues`) and reports issue types, severities and counts. Domain names, sensor
+  names and issue IDs never reach the evidence JSON or the replay log: free-text fields are not requested, and names are
+  removed from issue titles. Needs `SecurityIdentitiesHealth.Read.All`, a separate consent from the sensor list. No lab
+  run has exercised it yet. Add it to your run loop; the committed runs up to R026 cover 15 surfaces.
+
 - **The consent gate now enforces technique scope (C015; ADR 0008 §5.2, ADR 0009 item 3).** Every tool passes its
   `TECHNIQUE_ID` to `identity.acquire_token`, and `roe_gate.authorize_run` refuses a technique the run's consent record
   does not list, on every tenant, the lab included. The record must also list T1078.004 (the sign-in), and T1550.001

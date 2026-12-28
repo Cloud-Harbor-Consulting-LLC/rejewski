@@ -81,7 +81,7 @@ python scripts/generate_html_report.py --replay-log <consolidated-log>.json --ou
 
 ## Usage example — a full comprehensive run
 
-The Quickstart above runs a single tool. A real assessment exercises **all 15 tool surfaces in one consented session**, consolidates them under a single run ID, and renders one report. This is the shape of the **R017** weekly run, the current canonical run committed as evidence in this repo (`samples/canonical-run.json`).
+The Quickstart above runs a single tool. A real assessment exercises **all 16 tool surfaces in one consented session**, consolidates them under a single run ID, and renders one report. This is the shape of the **R017** weekly run, the current canonical run committed as evidence in this repo (`samples/canonical-run.json`). R017 covers 15 surfaces; `tool_dfi_health_issues` was added after it.
 
 **1. Consent once for the run.** Write the run's consent record before the first tool call (see [Rules of Engagement](#rules-of-engagement); `scripts/write_consent_record.py` builds one) and use a single run ID for the whole session — here `R017`.
 
@@ -91,7 +91,7 @@ The Quickstart above runs a single tool. A real assessment exercises **all 15 to
 for tool in tool_list_users tool_list_applications tool_list_service_principals \
             tool_list_role_assignments tool_list_oauth_grants tool_list_pim_eligible_roles \
             tool_list_groups \
-            tool_list_ca_policies tool_dfi_health tool_intune_devices \
+            tool_list_ca_policies tool_dfi_health tool_dfi_health_issues tool_intune_devices \
             tool_purview_labels tool_signin_logs tool_list_security_alerts \
             tool_list_sharepoint_sites tool_list_inbox_rules; do
   python scripts/$tool.py --run-id R017

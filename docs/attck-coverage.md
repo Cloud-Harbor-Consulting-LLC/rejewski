@@ -33,7 +33,7 @@ phs-kpi-dashboard-v1.0.xlsx.
 | T1550.001 | Use Alternate Authentication Material: Application Access Token | Defense Evasion / Lateral Movement | Implemented — Sprint 1 | docs/techniques/T1550.001.md | scripts/identity.py (ADR 0005) |
 | T1526 | Cloud Service Discovery | Discovery | Implemented — Sprint 2 W5 pull-forward | docs/techniques/T1526.md | scripts/tool_list_ca_policies.py |
 | T1087.003 | Account Discovery: Email Account | Discovery | Catalogued — Sprint 2 | docs/techniques/T1087.003.md | *Pending Sprint 2* |
-| T1518.001 | Software Discovery: Security Software Discovery | Discovery | Implemented — Sprint 2 | docs/techniques/T1518.001.md | scripts/tool_dfi_health.py |
+| T1518.001 | Software Discovery: Security Software Discovery | Discovery | Implemented — Sprint 2 | docs/techniques/T1518.001.md | scripts/tool_dfi_health.py, scripts/tool_dfi_health_issues.py (Surface B, 2026-12-28; lab run pending) |
 | T1082 | System Information Discovery | Discovery | Implemented — Sprint 2 | docs/techniques/T1082.md | scripts/tool_intune_devices.py |
 | T1213.002 | Data from Information Repositories: Sharepoint | Collection | Implemented — Sprint 4 (Surface A) | docs/techniques/T1213.002.md | scripts/tool_list_sharepoint_sites.py |
 | T1482 | Domain Trust Discovery | Discovery | Catalogued — Sprint 2 | docs/techniques/T1482.md | *Pending Sprint 2* |

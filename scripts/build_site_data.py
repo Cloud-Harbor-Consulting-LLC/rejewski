@@ -37,6 +37,7 @@ SURFACES = {
     "tool_list_groups": "Groups",
     "tool_list_ca_policies": "Conditional Access policies",
     "tool_dfi_health": "Defender for Identity sensors",
+    "tool_dfi_health_issues": "Defender for Identity health issues",
     "tool_intune_devices": "Intune managed devices",
     "tool_purview_labels": "Purview sensitivity labels",
     "tool_signin_logs": "Sign-in logs (7 days)",

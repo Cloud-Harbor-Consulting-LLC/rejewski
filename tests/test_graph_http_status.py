@@ -43,8 +43,8 @@ class FakeResp:
         return self._body
 
 
-def test_all_15_tools_covered():
-    assert len(TOOLS) == 15
+def test_all_16_tools_covered():
+    assert len(TOOLS) == 16
 
 
 @pytest.mark.parametrize("tool_name", TOOLS)

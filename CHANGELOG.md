@@ -9,11 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.2] - 2026-12-28
-
-Consent and evidence release: every tool must have its technique listed in the signed consent record, and failed calls log
-their real status. Release notes: [docs/release-notes-v1.0.2.md](docs/release-notes-v1.0.2.md).
-
 ### Added
 
 - **Tool 16, `tool_dfi_health_issues` (C023; T1518.001 Surface B).** Reads the open Microsoft Defender for Identity health
@@ -21,6 +16,13 @@ their real status. Release notes: [docs/release-notes-v1.0.2.md](docs/release-no
   names and issue IDs never reach the evidence JSON or the replay log: free-text fields are not requested, and names are
   removed from issue titles. Needs `SecurityIdentitiesHealth.Read.All`, a separate consent from the sensor list. No lab
   run has exercised it yet. Add it to your run loop; the committed runs up to R026 cover 15 surfaces.
+
+## [1.0.2] - 2026-12-28
+
+Consent and evidence release: every tool must have its technique listed in the signed consent record, and failed calls log
+their real status. Release notes: [docs/release-notes-v1.0.2.md](docs/release-notes-v1.0.2.md).
+
+### Added
 
 - **The consent gate now enforces technique scope (C015; ADR 0008 §5.2, ADR 0009 item 3).** Every tool passes its
   `TECHNIQUE_ID` to `identity.acquire_token`, and `roe_gate.authorize_run` refuses a technique the run's consent record
